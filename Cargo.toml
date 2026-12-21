@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = [
+    "app/src-tauri",
+    "crates/audio",
+    "crates/files",
+    "crates/io",
+    "crates/notes",
+    "crates/office",
+    "crates/session",
+    "crates/video",
+    "crates/whiteboard",
+    "modeling",
+]
+default-members = [
+    "crates/audio",
+    "crates/files",
+    "crates/io",
+    "crates/notes",
+    "crates/office",
+    "crates/session",
+    "crates/video",
+    "crates/whiteboard",
+    "modeling",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+repository = "https://github.com/washedbucket/Studio"
+
+[workspace.dependencies]
+anyhow = { package = "anyfault", path = "../Libs/crates/anyfault", version = "0.1.0" }
+chrono = { package = "timekeep", path = "../Libs/crates/timekeep", features = ["serde"] }
+serde = { package = "marshl", path = "../Libs/crates/marshl", features = ["derive"] }
+extras = { path = "../Libs/crates/extras", version = "0.1.0" }
+rust-media-framework = { path = "../Mediaplumber/media-framework", version = "0.1.0" }
+cascade-notes = { path = "crates/notes", version = "0.1.0" }
+cascade-cli = { path = "../Cascade/harness", version = "1.7.0", default-features = false }
+serde_json = { package = "marshl-json", path = "../Libs/crates/marshl-json" }
+
+[profile.release]
+# No debug info, debug assertions or overflow checks: the release defaults.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.release-fast]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

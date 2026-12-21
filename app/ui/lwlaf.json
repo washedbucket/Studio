@@ -1,0 +1,37 @@
+{
+  "id": "dev.cascade.studio",
+  "name": "Cascade Studio",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "web": ".",
+  "bundle": {
+    "mainBinaryName": "cascade-studio",
+    "icon": "../src-tauri/icons/icon.png"
+  },
+  "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: studio-media:; media-src 'self' blob: studio-media:; font-src 'self' data:; connect-src blob: data:; worker-src 'self' blob:; frame-src 'self' blob:",
+  "window": {
+    "title": "Cascade Studio",
+    "width": 1480,
+    "height": 940,
+    "min_width": 1100,
+    "min_height": 680,
+    "decorations": false
+  },
+  "capabilities": [
+    {
+      "identifier": "editor-main",
+      "windows": [
+        "main"
+      ],
+      "permissions": [
+        "core:default",
+        "core:window:allow-start-dragging",
+        "core:window:allow-minimize",
+        "core:window:allow-toggle-maximize",
+        "core:window:allow-close",
+        "core:window:allow-set-fullscreen",
+        "core:window:allow-is-fullscreen"
+      ]
+    }
+  ]
+}

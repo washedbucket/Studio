@@ -1,0 +1,16 @@
+[package]
+name = "cascade-studio-audio"
+description = "Cascade Studio's audio app backend: the DSP chain and WAV"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "audio"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde_json = { workspace = true }
+rust-media-framework.workspace = true
+

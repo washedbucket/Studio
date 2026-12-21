@@ -1,0 +1,119 @@
+[package]
+name = "cascade-studio-app"
+description = "Cascade Studio: photo, vector, video, motion, audio, 3D, design, office and notes apps in one window"
+version.workspace = true
+edition = "2021"
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "cascade_studio_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cascade-studio"
+path = "src/main.rs"
+
+[[bin]]
+name = "cascade-photo"
+path = "../../apps/photo/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-vector"
+path = "../../apps/vector/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-develop"
+path = "../../apps/develop/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-video"
+path = "../../apps/video/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-motion"
+path = "../../apps/motion/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-audio"
+path = "../../apps/audio/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-3d"
+path = "../../apps/model/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-design"
+path = "../../apps/design/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-layout"
+path = "../../apps/layout/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-library"
+path = "../../apps/library/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-docs"
+path = "../../apps/docs/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-sheets"
+path = "../../apps/sheets/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-slides"
+path = "../../apps/slides/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-pdf"
+path = "../../apps/pdf/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-notes"
+path = "../../apps/notes/main.rs"
+required-features = ["standalone"]
+
+[[bin]]
+name = "cascade-whiteboard"
+path = "../../apps/whiteboard/main.rs"
+required-features = ["standalone"]
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+lwlaf = { path = "../../../LwLaF/lwlaf" }
+session = { path = "../../crates/session" }
+files = { package = "cascade-studio-files", path = "../../crates/files" }
+office = { package = "cascade-studio-office", path = "../../crates/office" }
+video = { package = "cascade-studio-video", path = "../../crates/video" }
+audio = { package = "cascade-studio-audio", path = "../../crates/audio" }
+whiteboard = { package = "cascade-studio-whiteboard", path = "../../crates/whiteboard" }
+extras.workspace = true
+cascade-notes.workspace = true
+cascade-cli = { workspace = true, optional = true }
+image = { package = "rasterkit", path = "../../../Libs/crates/rasterkit", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+
+[features]
+default = ["ai", "gpu"]
+standalone = []
+ai = ["dep:cascade-cli"]
+gpu = ["ai", "cascade-cli/gpu"]
+cuda = ["ai", "cascade-cli/cuda"]

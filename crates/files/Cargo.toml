@@ -1,0 +1,15 @@
+[package]
+name = "cascade-studio-files"
+description = "Cascade Studio's file chooser backend"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "files"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true }
+extras.workspace = true

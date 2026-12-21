@@ -1,0 +1,14 @@
+[package]
+name = "cascade-notes"
+description = "Cascade Studio's notes: a vault of Markdown files with links, backlinks, a graph and search"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+serde.workspace = true
+extras.workspace = true

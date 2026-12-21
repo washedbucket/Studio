@@ -1,0 +1,17 @@
+[package]
+name = "cascade-studio-office"
+description = "Cascade Studio's office apps backend: PDF pages, text, assembly and PDFs from pictures"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "office"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true }
+lopdf = { package = "pagepdf", path = "../../../Libs/crates/pagepdf", default-features = false }
+image = { package = "rasterkit", path = "../../../Libs/crates/rasterkit", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+

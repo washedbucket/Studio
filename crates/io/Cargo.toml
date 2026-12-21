@@ -1,0 +1,13 @@
+[package]
+name = "io"
+description = "3D file formats for Cascade Studio: one module per format, with import and export that convert axes and units to the editor's space"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+extras.workspace = true
+modeling = { path = "../../modeling" }
+anyhow.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }

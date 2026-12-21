@@ -1,0 +1,151 @@
+/* macOS look: system typography and motion.
+   
+   On a Mac the system font (SF Pro) is used directly. SF Pro may not be
+   shipped to other systems, so elsewhere the bundled Cascade Sans stands in: it has the same proportions and optical sizes. */
+
+@font-face {
+  font-family: "Cascade Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/cascade-sans.woff2) format("woff2-variations"), url(../assets/fonts/cascade-sans.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: "Cascade Sans";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/cascade-sans-italic.woff2) format("woff2-variations"), url(../assets/fonts/cascade-sans-italic.woff2) format("woff2")
+}
+
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Cascade Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "Cascade Mono", "DejaVu Sans Mono", monospace;
+  /* macOS motion: quick ease-out, gentle springs. */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --fast: 0.12s;
+  --med: 0.22s;
+  --slow: 0.35s;
+}
+
+/* AppKit metrics: 13 px body, 11 px small labels, SF tracking. */
+body {
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: -0.003em;
+  font-feature-settings: "kern" 1, "calt" 1;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+}
+:root:not(.mac) body { font-feature-settings: "kern" 1, "calt" 1, "cv05" 1, "cv08" 1, "ss03" 1; }
+.statusbar, .dock-tabs button, .muted, .chooser th, .row > label, .prop > label { font-size: 11px; letter-spacing: 0.006em; }
+.dock-tabs button { font-weight: 500; }
+.menubar > button { font-size: 13px; letter-spacing: -0.006em; }
+.menubar > button:first-child { font-weight: 700; }
+.menu { font-size: 13px; letter-spacing: -0.006em; }
+.sheet > header { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+.empty-doc h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.022em; }
+button.btn { font-size: 13px; font-weight: 400; letter-spacing: -0.006em; }
+.tc, .val, kbd, .spin input { font-variant-numeric: tabular-nums; }
+.palette input { font-size: 20px; font-weight: 300; letter-spacing: -0.02em; }
+
+/* --- buttons: macOS push buttons ----------------------------------------------- */
+button.btn { transition: background-color var(--fast) var(--ease), filter var(--fast) var(--ease), transform var(--fast) var(--ease); }
+button.btn.primary { background: linear-gradient(var(--accent-2), var(--accent)); box-shadow: 0 0.5px 1px rgba(0,0,0,0.3), inset 0 0.5px 0 rgba(255,255,255,0.25); }
+button.btn:active:not(:disabled) { filter: brightness(0.86); }
+.iconbtn { transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.iconbtn:active:not(:disabled) { transform: scale(0.94); transition-duration: 0.05s; }
+
+/* Focus ring: grows in from outside, like AppKit. */
+@keyframes focus-ring { from { box-shadow: 0 0 0 9px transparent; } to { box-shadow: 0 0 0 3px var(--accent-soft); } }
+input.field:focus, select.field:focus, textarea.field:focus, .spin.focus { animation: focus-ring var(--med) var(--ease-out); }
+
+/* --- switches and segmented controls ------------------------------------------------- */
+.switch { transition: background-color var(--med) var(--ease); }
+.switch::after { transition: left var(--med) var(--spring), width var(--fast) var(--ease); }
+.switch:active::after { width: 15px; }
+.switch.on:active::after { left: 11px; }
+
+.seg { position: relative; isolation: isolate; }
+.seg .seg-thumb { position: absolute; z-index: -1; top: 1px; bottom: 1px; border-radius: 5px; background: var(--panel-2); box-shadow: 0 0.5px 2px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(0,0,0,0.08); transition: left var(--med) var(--spring), width var(--med) var(--spring); }
+.seg.animated button.active { background: none; box-shadow: none; }
+.seg button { transition: color var(--fast) var(--ease); }
+
+.workspaces { isolation: isolate; position: relative; }
+.workspaces .seg-thumb { position: absolute; z-index: -1; top: 2px; bottom: 2px; border-radius: 6px; background: var(--panel-2); box-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: left var(--slow) var(--spring), width var(--slow) var(--spring); }
+.workspaces.animated button.active { background: none; box-shadow: none; }
+.workspaces button { transition: color var(--med) var(--ease); }
+
+/* --- menus: appear instantly, selected item blinks, then fade out ------------------------ */
+.menu { animation: menu-in 0.06s var(--ease-out); transform-origin: top left; }
+@keyframes menu-in { from { opacity: 0; } }
+.menu.closing { animation: menu-out 0.2s var(--ease) forwards; pointer-events: none; }
+@keyframes menu-out { to { opacity: 0; } }
+.menu .mi.blink { background: transparent !important; color: inherit !important; }
+.menu .mi.blink .key, .menu .mi.blink .ic { color: var(--text-3) !important; }
+
+/* --- sheets: slide down from under the title bar, slide back up ------------------------------ */
+.sheet { animation: sheet-down var(--slow) var(--ease-out); transform-origin: top center; }
+@keyframes sheet-down { from { transform: translate(-50%, -105%); } }
+.sheet.closing { animation: sheet-up 0.24s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+@keyframes sheet-up { to { transform: translate(-50%, -105%); } }
+.scrim { animation: fade-in var(--med) var(--ease); }
+.scrim.closing { animation: fade-out 0.2s var(--ease) forwards; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* --- popovers: spring out of their anchor, with an arrow ------------------------------------ */
+.popover { animation: pop-in 0.28s var(--spring); transform-origin: var(--origin, top center); }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.86); } }
+.popover.closing { animation: pop-out 0.14s var(--ease) forwards; }
+@keyframes pop-out { to { opacity: 0; transform: scale(0.94); } }
+.popover .arrow { position: absolute; width: 14px; height: 14px; background: inherit; border: inherit; border-right: 0; border-bottom: 0; transform: rotate(45deg); top: -7.5px; left: calc(var(--arrow-x, 50%) - 7px); backdrop-filter: inherit; -webkit-backdrop-filter: inherit; }
+.popover.below .arrow { top: auto; bottom: -7.5px; transform: rotate(225deg); }
+
+/* --- notifications: Notification Center banners ---------------------------------------------- */
+.toast { animation: banner-in 0.45s var(--spring); border-radius: 14px; }
+@keyframes banner-in { from { opacity: 0; transform: translateX(110%); } }
+.toast.closing { animation: banner-out 0.3s var(--ease) forwards; }
+@keyframes banner-out { to { opacity: 0; transform: translateX(110%); } }
+.toast .bar { transition: width 0.25s var(--ease-out); }
+
+.tooltip { animation: fade-in 0.12s var(--ease); }
+
+/* --- Spotlight-style command palette ---------------------------------------------------------- */
+.palette .box { animation: spotlight-in 0.26s var(--spring); border-radius: 14px; }
+@keyframes spotlight-in { from { opacity: 0; transform: scale(0.94) translateY(-6px); } }
+.palette.closing .box { animation: pop-out 0.12s var(--ease) forwards; }
+.palette .res { transition: background-color 0.06s linear; }
+
+/* --- workspaces, docks, panels ----------------------------------------------------------------- */
+.workspace.active { animation: ws-in var(--med) var(--ease-out); }
+@keyframes ws-in { from { opacity: 0; transform: scale(0.995); } }
+.dock-body > .page.active { animation: fade-in var(--fast) var(--ease); }
+.dock-tabs button { transition: color var(--fast) var(--ease), box-shadow var(--med) var(--ease); }
+.split > .pane { transition: flex-basis var(--med) var(--ease-out); }
+.split > .pane.no-anim, .split.dragging > .pane { transition: none; }
+details.section > .body { animation: disclose var(--med) var(--ease-out); }
+@keyframes disclose { from { opacity: 0; transform: translateY(-4px); } }
+.section > summary::before { display: inline-block; transition: transform var(--med) var(--ease); }
+.section[open] > summary::before { content: "▸"; transform: rotate(90deg); }
+.list .item, .layer, .doctab, .chooser tr.f td, .chooser .tile, .chooser .side button { transition: background-color 0.1s var(--ease); }
+.layer, .list .item { animation: fade-in 0.16s var(--ease); }
+
+* { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+*:hover { scrollbar-color: rgba(127, 127, 127, 0.45) transparent; }
+/* --- overlay scrollbars that fade in only on hover --------------------------------------------- */
+::-webkit-scrollbar { width: 11px; height: 11px; background: transparent; }
+::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 10px; border: 3px solid transparent; background-clip: content-box; transition: background-color 0.3s; }
+*:hover::-webkit-scrollbar-thumb { background-color: rgba(127, 127, 127, 0.45); }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(127, 127, 127, 0.7) !important; border-width: 2px; }
+
+/* --- reduced motion ------------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+:root.no-motion *, :root.no-motion *::before, :root.no-motion *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

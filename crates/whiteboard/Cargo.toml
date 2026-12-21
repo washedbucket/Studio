@@ -1,0 +1,17 @@
+[package]
+name = "cascade-studio-whiteboard"
+description = "Cascade Studio's whiteboard: boards with many backgrounds and tools that agents can read, edit and plan on"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "whiteboard"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }
+[dev-dependencies]
+extras.workspace = true

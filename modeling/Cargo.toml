@@ -1,0 +1,11 @@
+[package]
+name = "modeling"
+description = "The 3D modeling core of Cascade Studio: meshes, selection, editing operators, modifiers, primitives, UV unwrapping and the editor"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,18 @@
+[package]
+name = "cascade-studio-video"
+description = "Cascade Studio's video app backend: MP4 probing, sample reads, muxing and the built-in H.264 encoder"
+version.workspace = true
+edition.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+name = "video"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde = { workspace = true }
+serde_json = { workspace = true }
+rust-media-framework.workspace = true
+files = { package = "cascade-studio-files", path = "../files" }
+

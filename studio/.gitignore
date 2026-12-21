@@ -1,0 +1,6 @@
+target/
+node_modules/
+app/dist/
+*.sedit
+app/src-tauri/target/
+app/src-tauri/gen/

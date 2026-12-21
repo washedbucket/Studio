@@ -1,0 +1,156 @@
+/* Cascade look: Cascade Studio's palette, type and shapes, so Cascade Studio reads as part of the same suite.
+   Loaded after mac.css; it changes tokens and surfaces, not layout. */
+
+@font-face {
+  font-family: "Cascade Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/cascade-grotesk.woff2) format("woff2");
+}
+
+:root {
+  --font-heading: "Cascade Grotesk", "Cascade Sans", system-ui, sans-serif;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --titlebar: 44px;
+  --statusbar: 26px;
+
+  --bg: #181818;
+  --bg-sunken: #131313;
+  --panel: #212121;
+  --panel-2: #2b2b2b;
+  --panel-head: #1c1c1c;
+  --field: #191919;
+  --field-hover: #2e2e2e;
+  --border: #323232;
+  --border-soft: #2a2a2a;
+  --text: #fcfcfc;
+  --text-2: #cfcfcf;
+  --text-3: #8f8f8f;
+  /* The logo's own colours: white on the dark side, black on the light side. */
+  --accent: #f4f4f4;
+  --accent-2: #d6d6d6;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --on-accent: #111214;
+  --menu-bg: rgba(36, 36, 36, 0.94);
+  --menu-border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 4px 20px 4px rgba(0, 0, 0, 0.45);
+  --checker-a: #2f2f2f;
+  --checker-b: #262626;
+  --track-video: #2f6f8f;
+  --track-audio: #17946f;
+  --track-title: #7a5aa8;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f4f3;
+  --bg-sunken: #ebebea;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --panel-head: #fefefd;
+  --field: #f3f3f3;
+  --field-hover: #ececec;
+  --border: #e1e8e4;
+  --border-soft: #eef2f0;
+  --text: #0f1114;
+  --text-2: #3d3d3d;
+  --text-3: #7a7a7a;
+  --accent: #0f1114;
+  --accent-2: #2c3036;
+  --accent-soft: rgba(15, 17, 20, 0.08);
+  --on-accent: #ffffff;
+  --menu-bg: rgba(255, 255, 255, 0.96);
+  --menu-border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.16), 0 12px 32px -8px rgba(0, 0, 0, 0.12);
+  --checker-a: #e4e4e4;
+  --checker-b: #f6f6f6;
+}
+
+body { font-weight: 450; }
+:is(h1, h2, h3, .sheet > header, .empty-doc h2, .palette input) { font-family: var(--font-heading); }
+
+/* --- title bar: brand, app switcher as a pill, no wrapping ------------------------------ */
+.titlebar { background: var(--panel-head); border-bottom: 1px solid var(--border-soft); gap: 8px; min-width: 0; }
+.menubar { flex: none; }
+.menubar > button { border-radius: 8px; white-space: nowrap; }
+.menubar > button:first-child {
+  font-family: var(--font-heading); font-size: 15px; font-weight: 600; letter-spacing: -0.02em;
+  padding-left: 30px; background: url(../assets/cascade.png) 6px center / 18px 18px no-repeat;
+}
+.menubar > button:first-child:hover, .menubar > button:first-child.open { background-color: var(--accent-soft); }
+.workspaces { border: 0; border-radius: 999px; padding: 3px; background: var(--bg-sunken); min-width: 0; }
+.workspaces button { border-radius: 999px; padding: 4px 12px; font-weight: 500; white-space: nowrap; }
+.workspaces button.active { color: var(--accent); }
+.workspaces .seg-thumb { border-radius: 999px; background: var(--panel-2); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--border-soft); }
+.workspaces.suites button.active { color: var(--on-accent, #fff); }
+/* With every app of a suite in the bar, inactive apps show their icon only until the window is wide enough. */
+@media (max-width: 1720px) {
+  .workspaces.animated button:not(.active) .lbl { display: none; }
+  .workspaces.animated button:not(.active) { padding: 4px 9px; }
+}
+@media (max-width: 1180px) {
+  .workspaces.suites button .lbl, .workspaces.suites button { font-size: 0; gap: 0; padding: 4px 9px; }
+  .workspaces.suites button svg { font-size: 12px; }
+}
+
+/* --- controls: pill buttons, soft fields --------------------------------------------- */
+button.btn { border-radius: 999px; padding: 4px 14px; font-weight: 500; border-color: var(--border); background: var(--panel-2); }
+button.btn:hover { background: var(--field-hover); }
+button.btn.primary { background: var(--accent) !important; color: var(--on-accent, #fff); border-color: transparent; box-shadow: none !important; }
+button.btn.primary:hover { background: var(--accent-2) !important; }
+button.btn.small { border-radius: 999px; }
+input.field, select.field, textarea.field { border-radius: var(--radius); border-color: var(--border); background: var(--field); }
+input.field:focus, select.field:focus, textarea.field:focus, .spin.focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.spin { border-radius: var(--radius); }
+.spin .fillbar { background: var(--accent-soft); }
+.seg { border-radius: 999px; border: 0; background: var(--bg-sunken); padding: 2px; }
+.seg button { border-radius: 999px; }
+.seg .seg-thumb { border-radius: 999px; }
+.iconbtn { border-radius: 8px; }
+.iconbtn.active { background: var(--accent-soft); color: var(--accent); }
+
+/* --- panels, toolbars, menus, sheets ------------------------------------------------- */
+.toolbar { background: var(--panel); border-bottom-color: var(--border-soft); }
+.dock { background: var(--panel); }
+.dock-tabs { background: var(--panel-head); border-bottom-color: var(--border-soft); height: 30px; }
+.dock-tabs button.active { background: var(--panel); box-shadow: inset 0 -2px 0 var(--accent); }
+.menu { border-radius: 12px; padding: 5px; }
+.menu .mi { border-radius: 7px; height: 26px; }
+.sheet { border-radius: 16px; }
+.statusbar { background: var(--panel-head); border-top: 1px solid var(--border-soft); color: var(--text-3); }
+.empty-doc h2 { font-weight: 500; letter-spacing: -0.02em; }
+::selection { background: var(--accent-soft); }
+/* Narrow windows: the brand keeps its logo only, and the app switcher scrolls instead of pushing buttons away. */
+.titlebar > :not(.workspaces):not(.menubar):not(.title-doc) { flex: none; }
+.workspaces.animated { flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
+.workspaces.animated::-webkit-scrollbar { display: none; }
+@media (max-width: 1560px) {
+  .menubar > button:first-child { font-size: 0; width: 34px; padding: 0; background-position: center; }
+}
+
+/* Quieter, rounder chrome: panels as soft cards, pill tabs, hairline gutters. */
+.titlebar { border-bottom: 1px solid var(--border-soft); }
+.menubar button, .toolstrip button, .toolbar button { border-radius: 8px; }
+.statusbar { border-top: 1px solid var(--border-soft); }
+
+/* Narrow screens: tools in a row on top, the canvas under them, panels below; the workspace scrolls. */
+@media (max-width: 760px) {
+  .titlebar { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .titlebar > * { flex: 0 0 auto; }
+  .titlebar .wf-controls { display: none; }
+  .workspace.active { overflow-y: auto; }
+  .split.h { flex-direction: column; height: auto !important; min-height: 100%; }
+  .split.h > .gutter { display: none; }
+  .split.h > .pane { flex: 0 0 auto !important; width: 100% !important; height: 78vh; }
+  .split.h > .pane:has(> .split.v) { order: 2; height: 90vh; }
+  .split.h > .pane:has(> .dock) { order: 2; height: 40vh; }
+  .split.h > .pane:has(> .toolstrip) { height: 48px; }
+  .toolstrip { flex-direction: row !important; width: 100% !important; height: 48px !important; overflow-x: auto; overflow-y: hidden; align-items: center; padding: 0 8px; }
+  .toolstrip > * { flex: 0 0 auto; }
+  .toolstrip .sep { width: 1px; height: 20px; }
+  .toolstrip .colors, .toolstrip .colors ~ * { display: none; }
+  .toolbar.options { overflow-x: auto; }
+  .sheet, .modal, .palette { max-width: calc(100vw - 16px); }
+  .statusbar kbd { display: none; }
+}
